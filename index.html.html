@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCOPH Tracker · CUPEDS | Gestión Feb 2027 – Feb 2028</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            scoph: {
+              DEFAULT: '#F58220',
+              dark: '#EA580C',
+              soft: '#FFF7ED',
+              tint: '#FFEDD5',
+              border: '#F3E5D8',
+              bg: '#FFFBF7',
+              navy: '#1E3A5F',
+              slate: '#1E293B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    body {
+      background-color: #FFFBF7;
+      color: #1E293B;
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFBF7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FED7AA;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F58220;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #F58220 0%, #EA580C 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(245, 130, 32, 0.30);
+    }
+    .tab-inactive {
+      background-color: #FFFFFF;
+      color: #475569;
+      border: 1px solid #F3E5D8;
+    }
+    .tab-inactive:hover {
+      background-color: #FFF7ED;
+      color: #EA580C;
+      border-color: #FDBA74;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-orange-200 selection:text-orange-900">
+
+  <!-- ==================== HEADER (ESTÁTICO, NO SIGUE AL SCROLL) ==================== -->
+  <header class="bg-white border-b border-[#F3E5D8] static shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
+        <!-- Official SCOPH Brand & Title -->
+        <div class="flex flex-wrap items-start gap-4">
+          <!-- Fixed Inline Official SCOPH SVG Logo (100% preserved) -->
+          <div id="logoContainer" class="flex items-center shrink-0">
+            <svg class="h-12 w-auto" viewBox="0 0 265 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Oficial SCOPH Salud Pública">
+              <!-- Left Text Block -->
+              <text x="2" y="54" fill="#1E293B" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="600" font-size="47" letter-spacing="1.5">SCOPH</text>
+              <rect x="3" y="61" width="160" height="4" rx="2" fill="#F58220"/>
+              <text x="4" y="83" fill="#1E293B" font-family="Inter, sans-serif" font-weight="500" font-size="18.5" letter-spacing="4.2">Salud Pública</text>
+              <!-- Right Orange Circle with Two Stylized White Hands -->
+              <circle cx="218" cy="48" r="42" fill="#F58220"/>
+              <!-- Upper Hand (top-left to bottom-right diagonal) -->
+              <g transform="translate(218,48) rotate(36) translate(-218,-48)">
+                <path d="M180 28 C186 20, 200 18, 214 21 L230 25 C233 26, 233 29.5, 229 30 L216 28.5 L234 32.5 C237 33.2, 236.5 36.8, 232.5 37 L215 34.5 L232 39 C235 39.8, 234 43.2, 230 43 L213 39.8 L226 44 C228.5 45, 227.5 48, 224 47.5 L205 43.5 C195 41.5, 185 37, 180 28 Z" fill="#FFFFFF"/>
+              </g>
+              <!-- Lower Hand (bottom-right to top-left diagonal) -->
+              <g transform="translate(218,48) rotate(216) translate(-218,-48)">
+                <path d="M180 28 C186 20, 200 18, 214 21 L230 25 C233 26, 233 29.5, 229 30 L216 28.5 L234 32.5 C237 33.2, 236.5 36.8, 232.5 37 L215 34.5 L232 39 C235 39.8, 234 43.2, 230 43 L213 39.8 L226 44 C228.5 45, 227.5 48, 224 47.5 L205 43.5 C195 41.5, 185 37, 180 28 Z" fill="#FFFFFF"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sm:border-l sm:border-[#F3E5D8] sm:pl-4">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-[#1E293B]">SCOPH Tracker · CUPEDS</h1>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FFF7ED] text-[#EA580C] border border-orange-200">
+                Universidad de Guanajuato
+              </span>
+            </div>
+            <!-- Identidad de Mesa: Oficial Local y Suboficial Local -->
+            <div class="mt-1.5 flex flex-col items-start gap-1.5">
+              <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E293B] bg-[#FFEDD5]/70 border border-orange-200 px-2.5 py-1 rounded-lg">
+                <span class="w-2 h-2 rounded-full bg-[#F58220] shrink-0"></span>
+                <span>Oficial Local (LPO): Santiago Alonso MacCarthy González · Gestión Feb 2027 – Feb 2028</span>
+              </div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E293B] bg-[#FFEDD5]/70 border border-orange-200 px-2.5 py-1 rounded-lg">
+                <span class="w-2 h-2 rounded-full bg-[#F58220] shrink-0"></span>
+                <span>Suboficial Local (LPS): Daiana Martínez Solís</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Header Actions (Solo Lectura) -->
+        <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-2 self-stretch lg:self-start justify-between">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="btnSync" onclick="syncFromGoogleSheets(true)" class="text-xs font-semibold text-slate-600 hover:text-[#EA580C] bg-[#FFFBF7] hover:bg-[#FFF7ED] border border-[#F3E5D8] px-3 py-2 rounded-xl transition cursor-pointer flex items-center gap-1.5">
+              🔄 Actualizar
+            </button>
+            <button onclick="exportToCSV()" class="text-xs font-semibold text-[#EA580C] hover:text-white bg-[#FFF7ED] hover:bg-[#F58220] border border-orange-200 px-3 py-2 rounded-xl transition cursor-pointer flex items-center gap-1.5">
+              📥 Exportar CSV
+            </button>
+          </div>
+          <p id="lastUpdatedLabel" class="text-[11px] font-medium text-slate-400">
+            Última actualización: —
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (Static) -->
+      <nav class="mt-3.5 flex gap-2 overflow-x-auto pb-1 static" aria-label="Navegación principal">
+        <button id="nav-resumen" onclick="switchTab('resumen')" class="tab-active px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-2">
+          <span>🏆</span> Resumen y Ranking
+        </button>
+        <button id="nav-calendario" onclick="switchTab('calendario')" class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-2">
+          <span>📅</span> Calendario, Cupos y Evidencias
+        </button>
+        <button id="nav-satisfaccion" onclick="switchTab('satisfaccion')" class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-2">
+          <span>📊</span> Satisfacción y Forms
+        </button>
+        <button id="nav-miembros" onclick="switchTab('miembros')" class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-2">
+          <span>👥</span> Miembros Activos
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== BANNER OPCIONAL DE AVISOS RÁPIDOS (CONFIG) ==================== -->
+  <div id="configBanner" class="hidden bg-[#FFF7ED] border-b border-orange-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#9A3412]">
+      <span class="shrink-0">📢</span>
+      <p id="configBannerText" class="leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== TAB 1: RESUMEN Y RANKING ==================== -->
+    <section id="tab-resumen" class="space-y-6">
+      <!-- Semester Selector -->
+      <div class="bg-white rounded-2xl border border-[#F3E5D8] p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Periodo de Puntos y Podio Semestral</p>
+          <p class="text-xs sm:text-sm font-semibold text-[#1E293B]">Los puntos del podio se reinician cada semestre · El rango es acumulado en las 12 actividades del año</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="semBtn-1" onclick="setActiveSemester(1)" class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer tab-active">
+            Semestre 1 (Feb – Jul 2027)
+          </button>
+          <button id="semBtn-2" onclick="setActiveSemester(2)" class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer tab-inactive">
+            Semestre 2 (Ago 2027 – Ene 2028)
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="kpiContainer"></div>
+
+      <!-- Top 3 Semester Podium (Locked or Unlocked via Config) -->
+      <div class="bg-white rounded-2xl border border-[#F3E5D8] p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 id="podiumTitle" class="text-lg font-bold text-[#1E293B]">🏆 Podio de Participación SCOPH</h2>
+            <p class="text-sm text-slate-500">Escala base 100 pts (+10 asistencia · +5 por 3/3 evidencias · +2 racha consecutiva · +3 apoyo extra)</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#FFF7ED] text-[#EA580C] border border-orange-200 self-start sm:self-center">
+            ⭐ Reconocimiento Semestral en Redes SCOPH
+          </span>
+        </div>
+        <div id="podiumContainer"></div>
+      </div>
+
+      <!-- 5 Annual Ranks Visual Guide -->
+      <div class="bg-white rounded-2xl border border-[#F3E5D8] p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3.5">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#1E293B]">🦊 Sistema de Rangos Anuales SCOPH (Acumulado 12 Actividades)</h3>
+          <span class="text-xs text-slate-500">Solo suman actividades con asistencia confirmada + 3/3 evidencias validadas</span>
+        </div>
+        <div id="rpgGuideContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+      </div>
+
+      <!-- Full Ranking Table -->
+      <div class="bg-white rounded-2xl border border-[#F3E5D8] shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-[#F3E5D8] flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-[#1E293B]">📋 Ranking Completo de Miembros Activos</h2>
+            <p class="text-sm text-slate-500">Desempate automático: 1) Puntaje semestral · 2) Mayor racha en el semestre · 3) Fecha de incorporación más antigua</p>
+          </div>
+          <!-- Search & Dynamic Area Filter -->
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="rankingSearch" type="text" oninput="renderRankingTable()" placeholder="🔍 Buscar miembro o NUA..." class="rounded-xl border border-[#F3E5D8] bg-[#FFFBF7] px-3 py-2 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#F58220] w-full sm:w-48" />
+            <select id="rankingAreaFilter" onchange="renderRankingTable()" class="rounded-xl border border-[#F3E5D8] bg-[#FFFBF7] px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#F58220]">
+              <option value="all">Todas las Áreas</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#FFF7ED]/70 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-[#F3E5D8]">
+                <th class="py-3.5 px-4 text-center w-12">#</th>
+                <th class="py-3.5 px-4">Miembro Activo</th>
+                <th class="py-3.5 px-4">NUA</th>
+                <th class="py-3.5 px-4">Área Principal</th>
+                <th class="py-3.5 px-4">Incorporación</th>
+                <th class="py-3.5 px-4 text-center">Racha (Act / Máx)</th>
+                <th class="py-3.5 px-4 text-center">Act. Validadas</th>
+                <th class="py-3.5 px-4 text-center">Puntaje Semestre</th>
+                <th class="py-3.5 px-4 min-w-[210px]">Rango Anual</th>
+              </tr>
+            </thead>
+            <tbody id="rankingTableBody" class="divide-y divide-[#F3E5D8] text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CALENDARIO, CUPOS Y EVIDENCIAS ==================== -->
+    <section id="tab-calendario" class="space-y-6 hidden">
+      <!-- Two Mandatory Top Notices -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div class="bg-white rounded-2xl border border-[#F3E5D8] p-4 shadow-sm flex items-start gap-3">
+          <span class="text-xl shrink-0">📅</span>
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#1E3A5F]">Fechas Tentativas</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Fechas tentativas sujetas a cambios por disponibilidad de sedes, calendario escolar y logística del comité.</p>
+          </div>
+        </div>
+        <div class="bg-[#FFF7ED] rounded-2xl border-2 border-[#F58220] p-4 shadow-sm flex items-start gap-3">
+          <span class="text-xl shrink-0">⚠️</span>
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#EA580C]">Privacidad Infantil Obligatoria</p>
+            <p class="text-xs sm:text-sm font-medium text-[#9A3412] mt-0.5">Antes de enviar tus 3 fotos de evidencia en el formulario que se comparte por WhatsApp, censura o difumina los rostros de todos los niños y pacientes.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12-Month Timeline Selector grouped in Semestre 1 & Semestre 2 -->
+      <div class="bg-white rounded-2xl border border-[#F3E5D8] p-5 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-lg font-bold text-[#1E293B]">📅 Calendario Mensual SCOPH (Feb 2027 – Ene 2028)</h2>
+          <p class="text-sm text-slate-500">Selecciona una actividad para consultar su fecha tentativa, sede, cupo disponible y estatus transparente de evidencias</p>
+        </div>
+
+        <!-- Semestre 1 -->
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#FFF7ED] text-[#EA580C] border border-orange-200 mb-2.5">
+            Semestre 1 · Febrero – Julio 2027 (6 actividades)
+          </span>
+          <div id="monthGridS1" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+        </div>
+
+        <!-- Semestre 2 -->
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] border border-[#1E3A5F]/20 mb-2.5">
+            Semestre 2 · Agosto 2027 – Enero 2028 (6 actividades)
+          </span>
+          <div id="monthGridS2" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Selected Activity Detail (Read-Only) -->
+      <div id="activityDetailPanel" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== TAB 3: SATISFACCIÓN Y FORMS (SOLO LECTURA) ==================== -->
+    <section id="tab-satisfaccion" class="space-y-6 hidden">
+      <!-- 4 KPI Cards -->
+      <div id="satisfactionKpiContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Main Grouped Bar Chart -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-[#F3E5D8] p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-[#1E293B]">📊 Satisfacción por Actividad (Google Forms)</h2>
+              <p class="text-sm text-slate-500">Participantes Externos vs. Miembros Activos SCOPH · Escala 1.0 a 5.0</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-semibold">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#1E3A5F]"></span> Participantes Externos</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#F58220]"></span> Miembros SCOPH</span>
+            </div>
+          </div>
+          <div id="mainChartWrapper" class="relative h-72 w-full">
+            <canvas id="satisfactionBarChart"></canvas>
+          </div>
+          <div id="mainChartEmpty" class="hidden h-72 w-full flex flex-col items-center justify-center text-center bg-[#FFFBF7] rounded-xl border border-dashed border-[#F3E5D8] p-6">
+            <span class="text-3xl mb-2">📊</span>
+            <p class="text-sm font-bold text-[#1E293B]">Aún no hay evaluaciones registradas en este periodo</p>
+            <p class="text-xs text-slate-500 mt-1 max-w-sm">Los gráficos comparativos se actualizarán automáticamente al recibir respuestas en las encuestas de Google Forms.</p>
+          </div>
+        </div>
+
+        <!-- Secondary Dimensions Chart -->
+        <div class="bg-white rounded-2xl border border-[#F3E5D8] p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h2 class="text-base font-bold text-[#1E293B] mb-2">🎯 Dimensiones Evaluadas</h2>
+            <select id="dimensionsSelector" onchange="renderDimensionsChart()" class="w-full rounded-xl border border-[#F3E5D8] bg-[#FFFBF7] px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#F58220] mb-3">
+              <option value="global">Global de la Gestión</option>
+            </select>
+            <div id="dimChartWrapper" class="relative h-56 w-full">
+              <canvas id="dimensionsChart"></canvas>
+            </div>
+            <div id="dimChartEmpty" class="hidden h-56 w-full flex flex-col items-center justify-center text-center bg-[#FFFBF7] rounded-xl border border-dashed border-[#F3E5D8] p-4">
+              <span class="text-2xl mb-1.5">🎯</span>
+              <p class="text-xs font-bold text-[#1E293B]">Sin desglose disponible aún</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Se activará al registrar la primera evaluación.</p>
+            </div>
+          </div>
+          <div class="mt-3 pt-3 border-t border-[#F3E5D8] text-[11px] text-slate-500 text-center">
+            Organización · Capacitación · Trato Humano · Materiales
+          </div>
+        </div>
+      </div>
+
+      <!-- Improvement Points Section (Read-Only) -->
+      <div class="bg-white rounded-2xl border border-[#F3E5D8] p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-[#1E293B]">💡 Puntos a Mejorar (según encuestas Forms)</h2>
+            <p class="text-sm text-slate-500">Hallazgos recopilados y acciones de mejora con seguimiento transparente del comité</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="improvementActivityFilter" onchange="renderImprovements()" class="rounded-xl border border-[#F3E5D8] bg-[#FFFBF7] px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#F58220]">
+              <option value="all">Todas las actividades</option>
+            </select>
+            <select id="improvementStatusFilter" onchange="renderImprovements()" class="rounded-xl border border-[#F3E5D8] bg-[#FFFBF7] px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#F58220]">
+              <option value="all">Todos los estatus</option>
+              <option value="Pendiente">🔴 Pendiente</option>
+              <option value="En proceso">🟠 En proceso</option>
+              <option value="Resuelto">🟢 Resuelto</option>
+            </select>
+          </div>
+        </div>
+        <div id="improvementsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MIEMBROS ACTIVOS Y MATRIZ (SOLO LECTURA) ==================== -->
+    <section id="tab-miembros" class="space-y-6 hidden">
+      <!-- Dynamic Summary Cards -->
+      <div id="membersSummaryCards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+
+      <!-- Monthly Accumulated Matrix -->
+      <div class="bg-white rounded-2xl border border-[#F3E5D8] shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-[#F3E5D8] space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-[#1E293B]">🗓️ Matriz Acumulada Anual (Feb 2027 – Ene 2028)</h2>
+              <p class="text-sm text-slate-500">Historial mensual por miembro activo, rango anual acumulado y puntaje del semestre activo</p>
+            </div>
+            <!-- Search & Filters -->
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="matrixSearch" type="text" oninput="renderMembersMatrix()" placeholder="🔍 Buscar miembro o NUA..." class="rounded-xl border border-[#F3E5D8] bg-[#FFFBF7] px-3 py-2 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#F58220] w-full sm:w-44" />
+              <select id="matrixAreaFilter" onchange="renderMembersMatrix()" class="rounded-xl border border-[#F3E5D8] bg-[#FFFBF7] px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#F58220]">
+                <option value="all">Todas las Áreas</option>
+              </select>
+              <select id="matrixRankFilter" onchange="renderMembersMatrix()" class="rounded-xl border border-[#F3E5D8] bg-[#FFFBF7] px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#F58220]">
+                <option value="all">Todos los Rangos</option>
+                <option value="1">Niv. 1 · Huella Inicial</option>
+                <option value="2">Niv. 2 · Rastreador de Salud</option>
+                <option value="3">Niv. 3 · Centinela Naranja</option>
+                <option value="4">Niv. 4 · Guardián Sanitario</option>
+                <option value="5">Niv. 5 · Zorro Guardián</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold text-slate-600 bg-[#FFFBF7] border border-[#F3E5D8] rounded-xl px-3.5 py-2.5">
+            <span>✅ Asistencia + 3/3 (+15 pts)</span>
+            <span>⭐ Asistencia + 3/3 + Apoyo extra (+18 pts)</span>
+            <span>🟡 Evidencia pendiente/incompleta (+10 pts; no suma a rango/racha)</span>
+            <span class="text-slate-400">— Sin participación</span>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead id="matrixHeader"></thead>
+            <tbody id="matrixBody" class="divide-y divide-[#F3E5D8] text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-[#F3E5D8] py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p><strong>SCOPH Tracker · CUPEDS</strong> — Comité Permanente de Salud Pública · Universidad de Guanajuato</p>
+      <div class="flex items-center gap-4">
+        <span>Modo Solo Visualización</span>
+        <a id="adminDriveLink" href="#" onclick="handleAdminLinkClick(event)" class="text-slate-400 hover:text-[#EA580C] font-semibold transition inline-flex items-center gap-1">
+          🔒 Gestión LPO / Suboficial
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-[#1E293B] text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 border border-slate-700">
+      <span class="w-2 h-2 rounded-full bg-[#F58220] shrink-0"></span>
+      <span id="toastMessage">Actualizado</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ==================== CONFIGURACIÓN GOOGLE SHEETS (APPS SCRIPT JSON) ====================
+    const CONFIG = {
+      API_URL: 'https://script.google.com/macros/s/AKfycbzF9DWXDZnFZbEaGNgsGJxJxSSCdzqPvUXRR3BRb3zNDXwdPa1YO_tigzcxVVKv8pl9KQ/exec',
+      ADMIN_DRIVE_URL: 'https://docs.google.com/spreadsheets/d/1bYHWWxstXnJAtYMCuZc2i10kMVenkxqj6UtdegDSG5I/edit?gid=1087696845#gid=1087696845'
+    };
+
+    // Solo 2 áreas base por defecto (soporta cargos extras dinámicos desde Google Sheets)
+    const BASE_AREAS = [
+      'Asistente de Actividad',
+      'Redes Sociales'
+    ];
+
+    const AREA_STYLES = {
+      'Asistente de Actividad': 'bg-orange-50 text-orange-700 border-orange-200',
+      'Redes Sociales': 'bg-pink-50 text-pink-700 border-pink-200'
+    };
+
+    const DYNAMIC_PASTEL_STYLES = [
+      'bg-emerald-50 text-emerald-700 border-emerald-200',
+      'bg-sky-50 text-sky-700 border-sky-200',
+      'bg-violet-50 text-violet-700 border-violet-200',
+      'bg-amber-50 text-amber-800 border-amber-200',
+      'bg-teal-50 text-teal-700 border-teal-200'
+    ];
+
+    // 5 Rangos Anuales Exactos (acumulados sobre 12 actividades validadas)
+    const ANNUAL_RANKS = [
+      { level: 1, min: 0, max: 1, category: 'Explorador', title: '🐾 Huella Inicial', nextAt: 2, badgeClass: 'bg-slate-100 text-slate-700 border-slate-200' },
+      { level: 2, min: 2, max: 3, category: 'En Campo', title: '🩺 Rastreador de Salud', nextAt: 4, badgeClass: 'bg-amber-50 text-amber-800 border-amber-200' },
+      { level: 3, min: 4, max: 6, category: 'Constante', title: '🧡 Centinela Naranja', nextAt: 7, badgeClass: 'bg-[#FFF7ED] text-[#EA580C] border-orange-300' },
+      { level: 4, min: 7, max: 9, category: 'Veterano', title: '🛡️ Guardián Sanitario', nextAt: 10, badgeClass: 'bg-orange-100 text-orange-900 border-orange-400' },
+      { level: 5, min: 10, max: 12, category: 'Élite', title: '🦊 Zorro Guardián de la Salud Pública', nextAt: null, badgeClass: 'bg-gradient-to-r from-[#F58220] to-[#EA580C] text-white border-orange-600' }
+    ];
+
+    // 12 Actividades Oficiales Precargadas (Calendario UG 2027 – Ene 2028)
+    const BASE_ACTIVITIES = [
+      { id: 'act-1', semester: 1, monthShort: 'Feb 27', monthFull: 'Febrero 2027', title: 'Hospital de Ositos #1 (Edición Arranque)', date: 'Sábado 27 de febrero de 2027', location: 'Escuela / Sede 20 de Enero / San Carlos / Parque Metropolitano', icon: '🧸', maxSpots: 25, status: 'Programada', extraRoles: [] },
+      { id: 'act-2', semester: 1, monthShort: 'Mar 27', monthFull: 'Marzo 2027', title: 'Happy Smiles (Día Mundial de la Salud Oral)', date: 'Sábado 20 de marzo de 2027 (Opción alterna: Viernes 19 de marzo, 2:30 PM)', location: 'Jardín de niños / Primaria / Centro comunitario', icon: '🦷', maxSpots: 18, status: 'Programada', extraRoles: [] },
+      { id: 'act-3', semester: 1, monthShort: 'Abr 27', monthFull: 'Abril 2027', title: 'Hospital de Ositos #2 (Edición Día del Niño)', date: 'Sábado 24 de abril de 2027 (Opción alterna: Viernes 30 de abril, 2:30 PM)', location: 'Parque Metropolitano / Sede UG / Primaria', icon: '🧸', maxSpots: 25, status: 'Programada', extraRoles: [] },
+      { id: 'act-4', semester: 1, monthShort: 'May 27', monthFull: 'Mayo 2027', title: 'Ojitos Sanos, Ojitos Bonitos', date: 'Lunes 3 de mayo de 2027 (Asueto oficial UG · clases normales en primaria; alterna: Sábado 22 de mayo)', location: 'Escuela primaria pública o privada', icon: '👁️', maxSpots: 18, status: 'Programada', extraRoles: [] },
+      { id: 'act-5', semester: 1, monthShort: 'Jun 27', monthFull: 'Junio 2027', title: 'Hospital de Ositos #3 (Edición Verano)', date: 'Sábado 19 de junio de 2027 (Opción alterna: Viernes 18 de junio, 2:00 PM)', location: 'Casa hogar / DIF / Sede UG', icon: '🧸', maxSpots: 25, status: 'Programada', extraRoles: [] },
+      { id: 'act-6', semester: 1, monthShort: 'Jul 27', monthFull: 'Julio 2027', title: 'Smile-X', date: 'Sábado 24 de julio de 2027 (Capacitaciones Fases 1–3 en las primeras 3 semanas de julio)', location: 'Hospital local (Pediatría / salas autorizadas)', icon: '🤡', maxSpots: 24, status: 'Programada', extraRoles: [] },
+      { id: 'act-7', semester: 2, monthShort: 'Ago 27', monthFull: 'Agosto 2027', title: 'Hospital de Ositos #4 (Edición Regreso a Clases)', date: 'Sábado 28 de agosto de 2027', location: 'Escuela / Sede 20 de Enero / San Carlos / Parque Metropolitano', icon: '🧸', maxSpots: 25, status: 'Programada', extraRoles: [] },
+      { id: 'act-8', semester: 2, monthShort: 'Sep 27', monthFull: 'Septiembre 2027', title: 'Life for Life (Prevención del Suicidio)', date: 'Sábado 11 de septiembre de 2027 (Opción alterna: Viernes 10 de septiembre, 2:30 PM)', location: 'Auditorio o explanada UG / Preparatoria', icon: '🎗️', maxSpots: 16, status: 'Programada', extraRoles: [] },
+      { id: 'act-9', semester: 2, monthShort: 'Oct 27', monthFull: 'Octubre 2027', title: 'Burnout-Off (Día Mundial de la Salud Mental)', date: 'Sábado 9 de octubre de 2027 (Opción alterna: Viernes 8 de octubre, 2:30 PM)', location: 'División de Ciencias de la Salud UG', icon: '🧠', maxSpots: 12, status: 'Programada', extraRoles: [] },
+      { id: 'act-10', semester: 2, monthShort: 'Nov 27', monthFull: 'Noviembre 2027', title: 'Feria de la Salud Mental y del Adulto Mayor (Salud Mayor)', date: 'Sábado 27 de noviembre de 2027', location: 'Casa de Día DIF / Centro gerontológico / Comunidad rural', icon: '🩺', maxSpots: 22, status: 'Programada', extraRoles: [] },
+      { id: 'act-11', semester: 2, monthShort: 'Dic 27', monthFull: 'Diciembre 2027', title: 'Hospital de Ositos #5 (Edición Navideña)', date: 'Sábado 11 de diciembre de 2027', location: 'Casa hogar / DIF / Área pediátrica', icon: '🧸', maxSpots: 25, status: 'Programada', extraRoles: [] },
+      { id: 'act-12', semester: 2, monthShort: 'Ene 28', monthFull: 'Enero 2028', title: 'Naranja Sana (Cierre de Gestión)', date: 'Sábado 29 de enero de 2028 (Opción alterna en asueto local de León: Jueves 20 de enero de 2028)', location: 'Escuela / Centro comunitario / Sede UG', icon: '🍊', maxSpots: 18, status: 'Programada', extraRoles: [] }
+    ];
+
+    // Estado inicial 100% en ceros (solo las 12 actividades precargadas)
+    let state = {
+      config: {
+        Mostrar_Podio_S1: 'NO',
+        Mostrar_Podio_S2: 'NO',
+        Semestre_Activo: 1,
+        Aviso_Banner: '',
+        Ultima_Actualizacion: ''
+      },
+      activities: BASE_ACTIVITIES.map(a => ({ ...a, extraRoles: [] })),
+      members: [],       // { name, nua, area, joined }
+      attendances: [],   // { activityId, memberName, nua, area, attended, evidence: 'Validada'|'Pendiente'|'Incompletas', extraSupport }
+      satisfaction: [],  // { activityId, ext, mem, responses, dims: [org, cap, trato, mat] }
+      improvements: [],  // { activityId, activityLabel, point, action, status }
+      activeSemester: 1,
+      selectedActivityId: 'act-1'
+    };
+
+    let satisfactionChartInstance = null;
+    let dimensionsChartInstance = null;
+
+    // ==================== UTILIDADES Y NORMALIZACIÓN ====================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeKey(str) {
+      return String(str ?? '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    function getField(obj, candidates, fallback = '') {
+      if (!obj || typeof obj !== 'object') return fallback;
+      const keys = Object.keys(obj);
+      for (const cand of candidates) {
+        const target = normalizeKey(cand);
+        const found = keys.find(k => normalizeKey(k) === target);
+        if (found !== undefined && obj[found] !== '' && obj[found] !== null && obj[found] !== undefined) {
+          return obj[found];
+        }
+      }
+      return fallback;
+    }
+
+    function parseBool(val) {
+      if (typeof val === 'boolean') return val;
+      const s = normalizeKey(val);
+      return ['si', 'yes', 'true', '1', 'confirmada', 'ok', 'x'].includes(s);
+    }
+
+    function normalizeArea(val) {
+      const raw = String(val ?? '').trim();
+      if (!raw) return 'Asistente de Actividad';
+      const s = normalizeKey(raw);
+      if (s === 'asistentedeactividad' || s === 'asistente') return 'Asistente de Actividad';
+      if (s === 'redessociales' || s === 'redes') return 'Redes Sociales';
+      return raw; // Conserva cualquier cargo extra personalizado definido por LPO/LPS
+    }
+
+    function getAreaStyle(areaName) {
+      if (AREA_STYLES[areaName]) return AREA_STYLES[areaName];
+      let hash = 0;
+      const str = String(areaName || '');
+      for (let i = 0; i < str.length; i++) {
+        hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+      }
+      return DYNAMIC_PASTEL_STYLES[hash % DYNAMIC_PASTEL_STYLES.length];
+    }
+
+    function getAllDynamicAreas() {
+      const set = new Set(BASE_AREAS);
+      state.activities.forEach(a => (a.extraRoles || []).forEach(r => { if (r) set.add(r); }));
+      state.members.forEach(m => { if (m.area) set.add(m.area); });
+      state.attendances.forEach(a => { if (a.area) set.add(a.area); });
+      return Array.from(set);
+    }
+
+    function populateDynamicAreaFilters() {
+      const allAreas = getAllDynamicAreas();
+      ['rankingAreaFilter', 'matrixAreaFilter'].forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = `<option value="all">Todas las Áreas</option>` +
+          allAreas.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+        if (prev && (prev === 'all' || allAreas.includes(prev))) {
+          sel.value = prev;
+        }
+      });
+    }
+
+    function normalizeEvidence(val) {
+      const s = normalizeKey(val);
+      if (['validada', 'validadas', '33validadas', '33', 'completa', 'si', 'true', '1'].includes(s)) return 'Validada';
+      if (['incompleta', 'incompletas', 'no', 'rechazada', '0'].includes(s)) return 'Incompletas';
+      return 'Pendiente';
+    }
+
+    function normalizeImpStatus(val) {
+      const s = normalizeKey(val);
+      if (s.includes('resuelto') || s.includes('completado')) return 'Resuelto';
+      if (s.includes('proceso')) return 'En proceso';
+      return 'Pendiente';
+    }
+
+    function resolveActivityId(rawVal) {
+      const raw = String(rawVal ?? '').trim();
+      if (!raw) return '';
+      const exact = state.activities.find(a => normalizeKey(a.id) === normalizeKey(raw));
+      if (exact) return exact.id;
+      const byTitle = state.activities.find(a =>
+        normalizeKey(a.title).includes(normalizeKey(raw)) ||
+        normalizeKey(raw).includes(normalizeKey(a.monthShort))
+      );
+      return byTitle ? byTitle.id : raw;
+    }
+
+    function formatJoinedDate(val) {
+      if (!val) return '—';
+      const str = String(val).trim();
+      const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+      const iso = str.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/);
+      if (iso) {
+        const mIdx = parseInt(iso[2], 10) - 1;
+        return `${months[mIdx] || iso[2]} ${iso[1]}`;
+      }
+      return str;
+    }
+
+    function parseSortableDate(val) {
+      if (!val) return 9999999999999;
+      const ts = Date.parse(val);
+      return isNaN(ts) ? 9999999999999 : ts;
+    }
+
+    function getRankInfo(validatedCount) {
+      const count = Math.max(0, validatedCount);
+      const rank = ANNUAL_RANKS.find(r => count >= r.min && count <= r.max) || ANNUAL_RANKS[ANNUAL_RANKS.length - 1];
+      let progressPct = 100;
+      let nextLabel = '¡Nivel Máximo!';
+      if (rank.nextAt !== null) {
+        const span = rank.nextAt - rank.min;
+        const done = Math.max(0, count - rank.min);
+        progressPct = Math.min(100, Math.round((done / span) * 100));
+        const rem = rank.nextAt - count;
+        nextLabel = `Falta${rem === 1 ? '' : 'n'} ${rem} para Niv. ${rank.level + 1}`;
+      }
+      return { ...rank, progressPct, nextLabel };
+    }
+
+    // ==================== SINCRONIZACIÓN CON GOOGLE SHEETS ====================
+    async function syncFromGoogleSheets(manual = false) {
+      if (!CONFIG.API_URL || CONFIG.API_URL.trim() === '') {
+        if (manual) {
+          showToast('Conecta CONFIG.API_URL con tu Web App de Google Apps Script para sincronizar en vivo.');
+        }
+        return;
+      }
+
+      const btn = document.getElementById('btnSync');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ Sincronizando...';
+      }
+
+      try {
+        const res = await fetch(CONFIG.API_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        // 1. Config
+        const rawConfig = data.Config || data.config || {};
+        if (Array.isArray(rawConfig)) {
+          rawConfig.forEach(row => {
+            const k = String(getField(row, ['clave', 'key', 'parametro', 'config'], '')).trim();
+            const v = getField(row, ['valor', 'value'], '');
+            if (k) state.config[k] = v;
+          });
+        } else if (typeof rawConfig === 'object') {
+          Object.assign(state.config, rawConfig);
+        }
+
+        state.config.Mostrar_Podio_S1 = parseBool(state.config.Mostrar_Podio_S1) ? 'SI' : 'NO';
+        state.config.Mostrar_Podio_S2 = parseBool(state.config.Mostrar_Podio_S2) ? 'SI' : 'NO';
+        const semCfg = parseInt(state.config.Semestre_Activo, 10);
+        if (semCfg === 1 || semCfg === 2) state.activeSemester = semCfg;
+
+        // 2. Actividades (conserva las 12 base y aplica overrides + Cargos_Extras)
+        const rawActs = data.Actividades || data.actividades || [];
+        if (Array.isArray(rawActs) && rawActs.length > 0) {
+          state.activities = BASE_ACTIVITIES.map(base => {
+            const found = rawActs.find(r =>
+              normalizeKey(getField(r, ['id', 'actividadid'], '')) === normalizeKey(base.id) ||
+              normalizeKey(getField(r, ['titulo', 'nombre', 'actividad'], '')) === normalizeKey(base.title)
+            );
+            if (!found) return { ...base, extraRoles: [] };
+            const rawExtra = String(getField(found, ['cargosextras', 'cargos', 'rolesextras'], '')).trim();
+            const extraRoles = rawExtra
+              ? rawExtra.split(',').map(x => normalizeArea(x)).filter(Boolean)
+              : [];
+            return {
+              ...base,
+              title: String(getField(found, ['titulo', 'nombre', 'actividad'], base.title)),
+              date: String(getField(found, ['fecha', 'fechatentativa'], base.date)),
+              location: String(getField(found, ['sede', 'sedes', 'lugar'], base.location)),
+              maxSpots: parseInt(getField(found, ['cupomaximo', 'cupo', 'maxspots'], base.maxSpots), 10) || base.maxSpots,
+              status: String(getField(found, ['estado', 'estatus', 'status'], base.status)),
+              extraRoles
+            };
+          });
+        }
+
+        // 3. Miembros
+        const rawMembers = data.Miembros || data.miembros || [];
+        state.members = Array.isArray(rawMembers)
+          ? rawMembers
+              .map(r => ({
+                name: String(getField(r, ['nombre', 'miembro', 'name'], '')).trim(),
+                nua: String(getField(r, ['nua', 'numerounico', 'matricula'], '')).trim(),
+                area: normalizeArea(getField(r, ['areaprincipal', 'area', 'cargo'], 'Asistente de Actividad')),
+                joined: String(getField(r, ['fechaingreso', 'fechaincorporacion', 'ingreso', 'joined'], '')).trim()
+              }))
+              .filter(m => m.name !== '')
+          : [];
+
+        // 4. Asistencias
+        const rawAtt = data.Asistencias || data.asistencias || [];
+        state.attendances = Array.isArray(rawAtt)
+          ? rawAtt
+              .map(r => ({
+                activityId: resolveActivityId(getField(r, ['actividadid', 'idactividad', 'actividad'], '')),
+                memberName: String(getField(r, ['nombre', 'miembro', 'participante'], '')).trim(),
+                nua: String(getField(r, ['nua', 'numerounico', 'matricula'], '')).trim(),
+                area: normalizeArea(getField(r, ['area', 'areaasignada', 'cargo'], 'Asistente de Actividad')),
+                attended: parseBool(getField(r, ['asistencia', 'asistio', 'attended'], true)),
+                evidence: normalizeEvidence(getField(r, ['evidencia', 'evidencias', 'fotos', 'estatus'], 'Pendiente')),
+                extraSupport: parseBool(getField(r, ['apoyoextra', 'extra', 'extrasupport'], false))
+              }))
+              .filter(a => a.activityId && a.memberName)
+          : [];
+
+        // 5. Satisfacción
+        const rawSat = data.Satisfaccion || data.satisfaccion || [];
+        state.satisfaction = Array.isArray(rawSat)
+          ? rawSat
+              .map(r => {
+                const actId = resolveActivityId(getField(r, ['actividadid', 'idactividad', 'actividad'], ''));
+                const ext = parseFloat(getField(r, ['externos', 'participantesexternos', 'promedioexternos', 'ext'], 0)) || 0;
+                const mem = parseFloat(getField(r, ['miembros', 'miembrosactivos', 'promediomiembros', 'mem'], 0)) || 0;
+                const responses = parseInt(getField(r, ['encuestas', 'totalencuestas', 'respuestas', 'n'], 0), 10) || 0;
+                const d1 = parseFloat(getField(r, ['organizacion', 'organizacionylogistica', 'dim1'], 0)) || 0;
+                const d2 = parseFloat(getField(r, ['capacitacion', 'capacitacionclaridad', 'dim2'], 0)) || 0;
+                const d3 = parseFloat(getField(r, ['ambiente', 'ambienteytratohumano', 'tratohumano', 'dim3'], 0)) || 0;
+                const d4 = parseFloat(getField(r, ['materiales', 'materialessede', 'dim4'], 0)) || 0;
+                return { activityId: actId, ext, mem, responses, dims: [d1, d2, d3, d4] };
+              })
+              .filter(s => s.activityId && (s.ext > 0 || s.mem > 0))
+          : [];
+
+        // 6. Puntos de Mejora
+        const rawImp = data.Puntos_Mejora || data.puntos_mejora || data.PuntosMejora || [];
+        state.improvements = Array.isArray(rawImp)
+          ? rawImp
+              .map(r => {
+                const rawAct = String(getField(r, ['actividad', 'actividadid'], 'General')).trim();
+                const actId = resolveActivityId(rawAct);
+                const actObj = state.activities.find(a => a.id === actId);
+                return {
+                  activityId: actObj ? actObj.id : 'general',
+                  activityLabel: actObj ? `${actObj.icon} ${actObj.title}` : rawAct,
+                  point: String(getField(r, ['punto', 'puntoamejorar', 'hallazgo', 'descripcion'], '')).trim(),
+                  action: String(getField(r, ['accion', 'acciondemejora', 'accionplaneada'], 'En evaluación por la Mesa')).trim(),
+                  status: normalizeImpStatus(getField(r, ['estatus', 'estado', 'status'], 'Pendiente'))
+                };
+              })
+              .filter(i => i.point !== '')
+          : [];
+
+        // Actualizar etiqueta y banner
+        const nowStr = new Date().toLocaleString('es-MX', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const lastLabel = state.config.Ultima_Actualizacion ? String(state.config.Ultima_Actualizacion) : nowStr;
+        document.getElementById('lastUpdatedLabel').textContent = `Última actualización: ${lastLabel}`;
+
+        const bannerEl = document.getElementById('configBanner');
+        const bannerTxt = String(state.config.Aviso_Banner || '').trim();
+        if (bannerTxt) {
+          document.getElementById('configBannerText').textContent = bannerTxt;
+          bannerEl.classList.remove('hidden');
+        } else {
+          bannerEl.classList.add('hidden');
+        }
+
+        renderAll();
+        if (manual) showToast('Datos sincronizados correctamente desde Google Sheets.');
+      } catch (err) {
+        console.error('Error sincronizando Google Sheets:', err);
+        if (manual) showToast('No se pudo conectar con Google Sheets. Verifica CONFIG.API_URL.');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '🔄 Actualizar';
+        }
+      }
+    }
+
+    // ==================== MOTOR DE PUNTOS, RACHAS E INVITADOS ====================
+    function getUnifiedMembers() {
+      const map = new Map();
+      state.members.forEach(m => {
+        const key = normalizeKey(m.name);
+        if (!key) return;
+        map.set(key, {
+          name: m.name,
+          nua: m.nua || '',
+          area: m.area || 'Asistente de Actividad',
+          joined: m.joined || '',
+          isExtra: false
+        });
+      });
+
+      // Integración automática de asistentes extra/invitados que aparezcan en Asistencias
+      state.attendances.forEach(att => {
+        const key = normalizeKey(att.memberName);
+        if (!key) return;
+        if (map.has(key)) {
+          const existing = map.get(key);
+          if (!existing.nua && att.nua) existing.nua = att.nua;
+          return;
+        }
+        const actObj = state.activities.find(a => a.id === att.activityId);
+        map.set(key, {
+          name: att.memberName,
+          nua: att.nua || '',
+          area: att.area || 'Asistente de Actividad',
+          joined: actObj ? actObj.monthShort : '—',
+          isExtra: true
+        });
+      });
+
+      return Array.from(map.values());
+    }
+
+    function getAttendanceRecord(actId, memberName) {
+      const target = normalizeKey(memberName);
+      return state.attendances.find(a => a.activityId === actId && normalizeKey(a.memberName) === target) || null;
+    }
+
+    function computeRowPoints(att) {
+      if (!att || !att.attended) return 0;
+      let pts = 10; // Asistencia confirmada
+      if (att.evidence === 'Validada') pts += 5; // 3/3 evidencias validadas
+      if (att.extraSupport) pts += 3; // Apoyo extra
+      return pts;
+    }
+
+    function computeMemberMetrics(member, semester) {
+      const orderedActs = state.activities; // Orden cronológico Feb 27 -> Ene 28
+      let annualValidated = 0;
+      let annualCurrentStreak = 0;
+      let maxAnnualStreak = 0;
+
+      let semPoints = 0;
+      let currentSemStreak = 0;
+      let maxSemStreak = 0;
+
+      orderedActs.forEach(act => {
+        const att = getAttendanceRecord(act.id, member.name);
+        const isCompleted = !!(att && att.attended && att.evidence === 'Validada');
+
+        // Acumulado anual estricto (solo asistencia + 3/3 validadas)
+        if (isCompleted) {
+          annualValidated++;
+          annualCurrentStreak++;
+          if (annualCurrentStreak > maxAnnualStreak) maxAnnualStreak = annualCurrentStreak;
+        } else if (normalizeKey(act.status) === 'realizada' || att) {
+          annualCurrentStreak = 0;
+        }
+
+        // Cálculo del semestre activo
+        if (act.semester === semester) {
+          if (att && att.attended) {
+            semPoints += computeRowPoints(att);
+          }
+          if (isCompleted) {
+            currentSemStreak++;
+            if (currentSemStreak > maxSemStreak) maxSemStreak = currentSemStreak;
+            if (currentSemStreak >= 2) {
+              semPoints += 2; // Bono de racha consecutiva a partir de la 2.ª seguida
+            }
+          } else if (normalizeKey(act.status) === 'realizada' || att) {
+            currentSemStreak = 0;
+          }
+        }
+      });
+
+      return {
+        ...member,
+        annualValidated,
+        maxAnnualStreak,
+        semPoints,
+        currentSemStreak,
+        maxSemStreak
+      };
+    }
+
+    function getRankedMembers(semester = state.activeSemester) {
+      return getUnifiedMembers()
+        .map(m => computeMemberMetrics(m, semester))
+        .sort((a, b) =>
+          b.semPoints - a.semPoints ||
+          b.maxSemStreak - a.maxSemStreak ||
+          parseSortableDate(a.joined) - parseSortableDate(b.joined) ||
+          a.name.localeCompare(b.name)
+        );
+    }
+
+    // ==================== NAVEGACIÓN Y RENDER GENERAL ====================
+    function switchTab(tabName) {
+      const tabs = ['resumen', 'calendario', 'satisfaccion', 'miembros'];
+      tabs.forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+          btn.classList.remove('tab-inactive');
+          btn.classList.add('tab-active');
+        } else {
+          sec.classList.add('hidden');
+          btn.classList.remove('tab-active');
+          btn.classList.add('tab-inactive');
+        }
+      });
+      if (tabName === 'satisfaccion') {
+        setTimeout(() => renderSatisfactionTab(), 50);
+      }
+    }
+
+    function setActiveSemester(sem) {
+      state.activeSemester = sem;
+      renderAll();
+    }
+
+    function renderAll() {
+      document.getElementById('semBtn-1').className = `px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${state.activeSemester === 1 ? 'tab-active' : 'tab-inactive'}`;
+      document.getElementById('semBtn-2').className = `px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${state.activeSemester === 2 ? 'tab-active' : 'tab-inactive'}`;
+
+      populateDynamicAreaFilters();
+      renderKPIsAndPodium();
+      renderRPGGuide();
+      renderRankingTable();
+      renderCalendarGrids();
+      renderSelectedActivity();
+      renderSatisfactionTab();
+      renderMembersTab();
+    }
+
+    // ==================== TAB 1: RESUMEN Y RANKING ====================
+    function renderKPIsAndPodium() {
+      const ranked = getRankedMembers(state.activeSemester);
+      const totalValidated = ranked.reduce((s, m) => s + m.annualValidated, 0);
+      const completedActs = state.activities.filter(a => normalizeKey(a.status) === 'realizada').length;
+      const allAreasCount = getAllDynamicAreas().length;
+
+      const avgGlobal = state.satisfaction.length
+        ? (state.satisfaction.reduce((s, x) => s + (x.ext + x.mem) / 2, 0) / state.satisfaction.length).toFixed(2)
+        : '—';
+
+      document.getElementById('kpiContainer').innerHTML = `
+        <div class="bg-white rounded-2xl border border-[#F3E5D8] p-5 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Miembros Activos</p>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold text-[#1E293B]">${ranked.length}</span>
+            <span class="text-xs font-semibold text-orange-700 bg-[#FFF7ED] px-2 py-0.5 rounded-full border border-orange-200">${allAreasCount} Áreas</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">Padrón transparente SCOPH · CUPEDS</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#F3E5D8] p-5 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Actividades del Plan</p>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold text-[#1E293B]">${state.activities.length}</span>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">${completedActs} realizadas</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">Calendario Feb 2027 – Ene 2028</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#F3E5D8] p-5 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Asistencias Validadas</p>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold text-[#F58220]">${totalValidated}</span>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">3/3 fotos</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">Conteo general acumulado anual</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#F3E5D8] p-5 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Satisfacción Promedio</p>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold text-[#1E3A5F]">${avgGlobal}</span>
+            <span class="text-sm font-semibold text-slate-400">/ 5.0</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">Encuestas Google Forms (${state.satisfaction.length} act.)</p>
+        </div>
+      `;
+
+      // Podio Top 3 Semestral (Bloqueado o Revelado)
+      const sem = state.activeSemester;
+      const semActs = state.activities.filter(a => a.semester === sem);
+      const semCompleted = semActs.filter(a => normalizeKey(a.status) === 'realizada').length;
+      const semPct = Math.round((semCompleted / 6) * 100);
+      const isUnlocked = sem === 1 ? state.config.Mostrar_Podio_S1 === 'SI' : state.config.Mostrar_Podio_S2 === 'SI';
+
+      document.getElementById('podiumTitle').textContent = `🏆 Podio Semestre ${sem} · Top 3 SCOPH`;
+      const podiumEl = document.getElementById('podiumContainer');
+
+      if (!isUnlocked) {
+        podiumEl.innerHTML = `
+          <div class="rounded-2xl border-2 border-dashed border-orange-200 bg-[#FFFBF7] p-6 sm:p-8 text-center flex flex-col items-center justify-center">
+            <div class="w-14 h-14 rounded-2xl bg-[#FFF7ED] border border-orange-200 flex items-center justify-center text-3xl mb-3 shadow-sm">
+              🔒
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-[#1E293B]">
+              Podio Semestre ${sem} · Se revelará al finalizar las 6 actividades
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Avance del semestre: <strong class="text-[#EA580C]">${semCompleted} de 6 completadas</strong>
+            </p>
+            <div class="w-full max-w-md h-2.5 bg-orange-100 rounded-full overflow-hidden mt-3.5">
+              <div class="h-full bg-gradient-to-r from-[#F58220] to-[#EA580C] rounded-full transition-all duration-500" style="width: ${semPct}%"></div>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-3">
+              Suma puntos en cada actividad y conserva tu racha 🔥. Los resultados del Top 3 se desbloquean al cierre del semestre.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const top3 = ranked.slice(0, 3);
+      if (!top3.length) {
+        podiumEl.innerHTML = `<div class="p-8 text-center text-sm text-slate-400 bg-[#FFFBF7] rounded-xl border border-dashed border-[#F3E5D8]">Aún no hay participaciones registradas para el podio de este semestre.</div>`;
+        return;
+      }
+
+      const podiumSlots = [
+        { item: top3[1], pos: 2, title: '🥈 Segundo Impulso · Top 2', cardClass: 'bg-[#FFFBF7] border-[#F3E5D8] md:py-6', pillClass: 'bg-white text-slate-700 border border-[#F3E5D8]' },
+        { item: top3[0], pos: 1, title: '🥇 MVP Naranja · #1 en Participación', cardClass: 'bg-gradient-to-b from-[#FFF7ED] to-white border-[#F58220] ring-2 ring-orange-200/70 md:py-8 shadow-md', pillClass: 'bg-[#F58220] text-white' },
+        { item: top3[2], pos: 3, title: '🥉 Tercer Impulso · Top 3', cardClass: 'bg-[#FFFBF7] border-[#F3E5D8] md:py-5', pillClass: 'bg-white text-slate-700 border border-[#F3E5D8]' }
+      ];
+
+      podiumEl.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">` + podiumSlots.map(slot => {
+        if (!slot.item) return '';
+        const m = slot.item;
+        const rank = getRankInfo(m.annualValidated);
+        const initials = m.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+        return `
+          <div class="rounded-2xl border p-5 ${slot.cardClass} flex flex-col items-center text-center transition hover:-translate-y-0.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${slot.pillClass} mb-3">
+              ${slot.title}
+            </span>
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F58220] to-[#EA580C] text-white font-extrabold text-lg flex items-center justify-center shadow-sm mb-2.5">
+              ${escapeHtml(initials)}
+            </div>
+            <h3 class="text-base font-extrabold text-[#1E293B]">${escapeHtml(m.name)}</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Ingreso: <strong class="text-slate-700">${escapeHtml(formatJoinedDate(m.joined))}</strong></p>
+            <span class="mt-2 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${getAreaStyle(m.area)}">${escapeHtml(m.area)}</span>
+            <div class="mt-2.5 text-xs font-bold px-2.5 py-1 rounded-lg border ${rank.badgeClass}">${rank.title}</div>
+            <div class="mt-3 flex items-center gap-2 text-xs font-bold">
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-[#F3E5D8] text-[#EA580C]">⭐ ${m.semPoints} pts</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-[#F3E5D8] text-slate-600">🔥 Racha ${m.maxSemStreak}</span>
+            </div>
+          </div>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function renderRPGGuide() {
+      document.getElementById('rpgGuideContainer').innerHTML = ANNUAL_RANKS.map(r => `
+        <div class="rounded-xl border p-3 flex flex-col justify-between bg-[#FFFBF7] border-[#F3E5D8]">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Nivel ${r.level}</span>
+            <span class="text-[11px] font-bold text-[#EA580C]">${r.min}–${r.max} act.</span>
+          </div>
+          <p class="text-xs font-extrabold text-[#1E293B] leading-snug">${r.title}</p>
+          <p class="text-[11px] text-slate-500">${r.category}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderRankingTable() {
+      const query = (document.getElementById('rankingSearch').value || '').toLowerCase().trim();
+      const areaFilter = document.getElementById('rankingAreaFilter').value;
+      const ranked = getRankedMembers(state.activeSemester).filter(m => {
+        const matchName = m.name.toLowerCase().includes(query) || (m.nua || '').toLowerCase().includes(query);
+        const matchArea = areaFilter === 'all' || m.area === areaFilter;
+        return matchName && matchArea;
+      });
+
+      const tbody = document.getElementById('rankingTableBody');
+      if (!ranked.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-sm text-slate-400">Aún no hay participaciones registradas.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = ranked.map((m, idx) => {
+        const rank = getRankInfo(m.annualValidated);
+        return `
+          <tr class="hover:bg-[#FFF7ED]/50 transition">
+            <td class="py-3.5 px-4 text-center font-extrabold ${idx < 3 ? 'text-[#F58220]' : 'text-slate-400'}">${idx + 1}</td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold text-[#1E293B]">${escapeHtml(m.name)}</span>
+                ${m.isExtra ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Invitado / Extra</span>` : ''}
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">${escapeHtml(m.nua || '—')}</td>
+            <td class="py-3.5 px-4">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full border whitespace-nowrap ${getAreaStyle(m.area)}">${escapeHtml(m.area)}</span>
+            </td>
+            <td class="py-3.5 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">🗓️ ${escapeHtml(formatJoinedDate(m.joined))}</td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-lg bg-[#FFF7ED] text-[#EA580C] border border-orange-200">
+                🔥 ${m.currentSemStreak} / ${m.maxSemStreak}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+              <span class="font-extrabold text-[#1E293B]">${m.annualValidated}</span>
+              <span class="text-xs text-slate-400">/ 12</span>
+            </td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+              <span class="font-extrabold text-[#EA580C] text-base">${m.semPoints}</span>
+              <span class="text-[11px] text-slate-400">pts</span>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${rank.badgeClass}">${rank.title}</span>
+                <span class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">${rank.nextLabel}</span>
+              </div>
+              <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-[#F58220] to-[#EA580C] rounded-full transition-all duration-500" style="width: ${rank.progressPct}%"></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==================== TAB 2: CALENDARIO, CUPOS Y EVIDENCIAS ====================
+    function renderCalendarGrids() {
+      const renderCard = act => {
+        const isSelected = act.id === state.selectedActivityId;
+        const atts = state.attendances.filter(a => a.activityId === act.id && a.attended);
+        const occupied = atts.length;
+        const isFull = occupied >= act.maxSpots;
+        return `
+          <button onclick="selectActivity('${act.id}')" class="text-left p-3 rounded-xl border transition cursor-pointer flex flex-col justify-between ${
+            isSelected
+              ? 'bg-[#FFF7ED] border-[#F58220] ring-2 ring-orange-200 shadow-sm'
+              : 'bg-[#FFFBF7] border-[#F3E5D8] hover:border-orange-300 hover:bg-white'
+          }">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider ${isSelected ? 'text-[#EA580C]' : 'text-slate-500'}">${escapeHtml(act.monthShort)}</span>
+              <span class="text-base">${act.icon}</span>
+            </div>
+            <p class="text-xs font-bold text-[#1E293B] line-clamp-2 leading-snug mb-2">${escapeHtml(act.title)}</p>
+            <div class="flex items-center justify-between text-[11px] font-semibold">
+              <span class="px-1.5 py-0.5 rounded-md ${normalizeKey(act.status) === 'realizada' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200/70 text-slate-600'}">
+                ${escapeHtml(act.status)}
+              </span>
+              <span class="${isFull ? 'text-red-600 font-bold' : 'text-slate-600'}">👥 ${occupied}/${act.maxSpots}</span>
+            </div>
+          </button>
+        `;
+      };
+
+      document.getElementById('monthGridS1').innerHTML = state.activities.filter(a => a.semester === 1).map(renderCard).join('');
+      document.getElementById('monthGridS2').innerHTML = state.activities.filter(a => a.semester === 2).map(renderCard).join('');
+    }
+
+    function selectActivity(actId) {
+      state.selectedActivityId = actId;
+      renderCalendarGrids();
+      renderSelectedActivity();
+    }
+
+    function renderSelectedActivity() {
+      const act = state.activities.find(a => a.id === state.selectedActivityId) || state.activities[0];
+      if (!act) return;
+
+      const atts = state.attendances.filter(a => a.activityId === act.id && a.attended);
+      const occupied = atts.length;
+      const available = Math.max(0, act.maxSpots - occupied);
+      const pct = Math.min(100, Math.round((occupied / Math.max(act.maxSpots, 1)) * 100));
+      const isFull = occupied >= act.maxSpots;
+      const isAlmostFull = !isFull && pct >= 75;
+
+      let capColor = 'bg-emerald-500';
+      let capBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">✓ ${available} lugares disponibles</span>`;
+      if (isFull) {
+        capColor = 'bg-red-500';
+        capBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200">🚫 Cupo lleno</span>`;
+      } else if (isAlmostFull) {
+        capColor = 'bg-[#F58220]';
+        capBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">⚠️ Últimos ${available} lugares</span>`;
+      }
+
+      // Solo 2 áreas base + cargos extras dinámicos presentes en Sheets para esta actividad
+      const actAreasSet = new Set(BASE_AREAS);
+      (act.extraRoles || []).forEach(r => { if (r) actAreasSet.add(r); });
+      atts.forEach(a => { if (a.area) actAreasSet.add(a.area); });
+      const actAreas = Array.from(actAreasSet);
+
+      const areaCountsHtml = actAreas.map(area => {
+        const count = atts.filter(a => a.area === area).length;
+        return `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl border ${getAreaStyle(area)} text-xs font-semibold">
+            <span class="truncate">${escapeHtml(area)}</span>
+            <span class="font-extrabold ml-2">${count}</span>
+          </div>
+        `;
+      }).join('');
+
+      const unifiedByKey = new Map(getUnifiedMembers().map(m => [normalizeKey(m.name), m]));
+      const rowsHtml = atts.length
+        ? atts.map(att => {
+            const pts = computeRowPoints(att);
+            const memberNua = att.nua || (unifiedByKey.get(normalizeKey(att.memberName))?.nua) || '—';
+            let evBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">⏳ Pendiente (0 pts)</span>`;
+            if (att.evidence === 'Validada') {
+              evBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">✅ 3/3 Validadas (+5 pts)</span>`;
+            } else if (att.evidence === 'Incompletas') {
+              evBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700">❌ Incompletas (0 pts)</span>`;
+            }
+
+            return `
+              <tr class="hover:bg-[#FFF7ED]/40 transition">
+                <td class="py-3.5 px-4 font-bold text-[#1E293B]">${escapeHtml(att.memberName)}</td>
+                <td class="py-3.5 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">${escapeHtml(memberNua)}</td>
+                <td class="py-3.5 px-4">
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full border whitespace-nowrap ${getAreaStyle(att.area)}">${escapeHtml(att.area)}</span>
+                </td>
+                <td class="py-3.5 px-4 text-xs font-semibold text-emerald-700 whitespace-nowrap">✅ Confirmada (+10 pts)</td>
+                <td class="py-3.5 px-4 whitespace-nowrap">${evBadge}</td>
+                <td class="py-3.5 px-4 text-xs font-semibold whitespace-nowrap">
+                  ${att.extraSupport ? `<span class="text-[#EA580C] font-bold">⭐ Sí (+3 pts)</span>` : `<span class="text-slate-400">No</span>`}
+                </td>
+                <td class="py-3.5 px-4 text-center font-extrabold text-[#1E293B] whitespace-nowrap">${pts} pts</td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="7" class="py-10 text-center text-sm text-slate-400">Aún no hay participaciones registradas para esta actividad.</td></tr>`;
+
+      document.getElementById('activityDetailPanel').innerHTML = `
+        <div class="bg-white rounded-2xl border border-[#F3E5D8] p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-[#FFF7ED] border border-orange-200 flex items-center justify-center text-2xl shrink-0">
+                ${act.icon}
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="font-bold uppercase tracking-wider text-[#EA580C]">Semestre ${act.semester} · ${escapeHtml(act.monthFull)}</span>
+                  <span class="px-2 py-0.5 rounded-md font-bold ${normalizeKey(act.status) === 'realizada' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600 border border-slate-200'}">
+                    ${escapeHtml(act.status)}
+                  </span>
+                </div>
+                <h3 class="text-xl font-extrabold text-[#1E293B] mt-1">${escapeHtml(act.title)}</h3>
+                <div class="mt-2 space-y-1 text-xs sm:text-sm text-slate-600">
+                  <p><strong>🗓️ Fecha tentativa:</strong> ${escapeHtml(act.date)}</p>
+                  <p><strong>📍 Sede:</strong> ${escapeHtml(act.location)}</p>
+                </div>
+              </div>
+            </div>
+            <div class="shrink-0">${capBadge}</div>
+          </div>
+
+          <!-- Capacity Bar & Dynamic Area Breakdown -->
+          <div class="bg-[#FFFBF7] rounded-xl border border-[#F3E5D8] p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <p class="text-sm font-bold text-[#1E293B]">
+                Control de Cupo: <span class="text-[#EA580C]">${occupied} / ${act.maxSpots} lugares ocupados</span> (${pct}%)
+              </p>
+              <p class="text-xs text-slate-500">Asistentes extra con evidencia también aparecen en la tabla inferior</p>
+            </div>
+            <div class="h-2.5 w-full bg-slate-200/70 rounded-full overflow-hidden">
+              <div class="h-full ${capColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 ${actAreas.length > 2 ? 'lg:grid-cols-4' : ''} gap-2 pt-1">
+              ${areaCountsHtml}
+            </div>
+            <p class="text-[11px] text-slate-400">Los cargos extras que agregue la Oficialía en Google Sheets aparecerán aquí automáticamente.</p>
+          </div>
+        </div>
+
+        <!-- 6-Column Transparent Participant Table -->
+        <div class="bg-white rounded-2xl border border-[#F3E5D8] shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-[#FFF7ED]/70 border-b border-[#F3E5D8] flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Participantes y Estatus Transparente de Evidencias</span>
+            <span class="text-xs text-slate-500 hidden sm:inline">El bono de racha (+2 pts) se acumula en el puntaje semestral</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#FFFBF7] text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-[#F3E5D8]">
+                  <th class="py-3 px-4">Nombre del participante</th>
+                  <th class="py-3 px-4">NUA</th>
+                  <th class="py-3 px-4">Área asignada</th>
+                  <th class="py-3 px-4">Asistencia</th>
+                  <th class="py-3 px-4">Evidencia 3/3</th>
+                  <th class="py-3 px-4">Apoyo extra</th>
+                  <th class="py-3 px-4 text-center">Puntos ganados</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#F3E5D8] text-sm">
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== TAB 3: SATISFACCIÓN Y FORMS ====================
+    function renderSatisfactionTab() {
+      const hasSat = state.satisfaction.length > 0;
+      const avgExt = hasSat
+        ? (state.satisfaction.reduce((s, x) => s + x.ext, 0) / state.satisfaction.length).toFixed(2)
+        : '—';
+      const avgMem = hasSat
+        ? (state.satisfaction.reduce((s, x) => s + x.mem, 0) / state.satisfaction.length).toFixed(2)
+        : '—';
+      const totalResp = state.satisfaction.reduce((s, x) => s + x.responses, 0);
+      const totalImp = state.improvements.length;
+      const resolvedImp = state.improvements.filter(i => i.status === 'Resuelto').length;
+      const resolvedPct = totalImp > 0 ? Math.round((resolvedImp / totalImp) * 100) : 0;
+
+      document.getElementById('satisfactionKpiContainer').innerHTML = `
+        <div class="bg-white rounded-2xl border border-[#F3E5D8] p-5 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Participantes Externos</p>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span class="text-3xl font-extrabold text-[#1E3A5F]">${avgExt}</span>
+            <span class="text-sm font-semibold text-slate-400">/ 5.0</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">Promedio general población blanco</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#F3E5D8] p-5 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Miembros Activos</p>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span class="text-3xl font-extrabold text-[#F58220]">${avgMem}</span>
+            <span class="text-sm font-semibold text-slate-400">/ 5.0</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">Promedio interno SCOPH</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#F3E5D8] p-5 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Encuestas Recabadas (n)</p>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold text-[#1E293B]">${totalResp}</span>
+            <span class="text-xs font-semibold text-orange-700 bg-[#FFF7ED] px-2 py-0.5 rounded-full border border-orange-200">${state.satisfaction.length} act.</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">Respuestas Google Forms</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#F3E5D8] p-5 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Mejoras Resueltas</p>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold text-emerald-600">${resolvedPct}%</span>
+            <span class="text-xs font-semibold text-slate-500">(${resolvedImp}/${totalImp})</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">Seguimiento a puntos de mejora</p>
+        </div>
+      `;
+
+      // Selectors
+      const dimSel = document.getElementById('dimensionsSelector');
+      const prevDim = dimSel.value;
+      dimSel.innerHTML = `<option value="global">Global de la Gestión</option>` +
+        state.satisfaction.map(s => {
+          const act = state.activities.find(a => a.id === s.activityId);
+          return `<option value="${s.activityId}">${act ? `${act.monthShort} — ${act.title}` : s.activityId}</option>`;
+        }).join('');
+      if (prevDim && Array.from(dimSel.options).some(o => o.value === prevDim)) dimSel.value = prevDim;
+
+      const impActSel = document.getElementById('improvementActivityFilter');
+      const prevImpAct = impActSel.value;
+      impActSel.innerHTML = `<option value="all">Todas las actividades</option>` +
+        state.activities.map(a => `<option value="${a.id}">${a.monthShort} — ${a.title}</option>`).join('');
+      if (prevImpAct) impActSel.value = prevImpAct;
+
+      // Main Chart
+      const mainWrapper = document.getElementById('mainChartWrapper');
+      const mainEmpty = document.getElementById('mainChartEmpty');
+
+      if (!hasSat || typeof Chart === 'undefined') {
+        mainWrapper.classList.add('hidden');
+        mainEmpty.classList.remove('hidden');
+        if (satisfactionChartInstance) { satisfactionChartInstance.destroy(); satisfactionChartInstance = null; }
+      } else {
+        mainWrapper.classList.remove('hidden');
+        mainEmpty.classList.add('hidden');
+        const ctx1 = document.getElementById('satisfactionBarChart').getContext('2d');
+        if (satisfactionChartInstance) satisfactionChartInstance.destroy();
+
+        const labels = state.satisfaction.map(s => {
+          const act = state.activities.find(a => a.id === s.activityId);
+          return act ? `${act.monthShort}: ${act.title.split('(')[0].trim().slice(0, 15)}` : s.activityId;
+        });
+
+        satisfactionChartInstance = new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Participantes Externos', data: state.satisfaction.map(s => s.ext), backgroundColor: '#1E3A5F', borderRadius: 6, barPercentage: 0.78 },
+              { label: 'Miembros SCOPH', data: state.satisfaction.map(s => s.mem), backgroundColor: '#F58220', borderRadius: 6, barPercentage: 0.78 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { min: 1, max: 5, ticks: { stepSize: 1, color: '#64748B' }, grid: { color: '#F1F5F9' } },
+              x: { ticks: { color: '#475569', font: { size: 11 } }, grid: { display: false } }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: { backgroundColor: '#1E293B', padding: 10, cornerRadius: 8 }
+            }
+          }
+        });
+      }
+
+      renderDimensionsChart();
+      renderImprovements();
+    }
+
+    function renderDimensionsChart() {
+      const dimWrapper = document.getElementById('dimChartWrapper');
+      const dimEmpty = document.getElementById('dimChartEmpty');
+      if (!state.satisfaction.length || typeof Chart === 'undefined') {
+        dimWrapper.classList.add('hidden');
+        dimEmpty.classList.remove('hidden');
+        if (dimensionsChartInstance) { dimensionsChartInstance.destroy(); dimensionsChartInstance = null; }
+        return;
+      }
+
+      const sel = document.getElementById('dimensionsSelector').value;
+      let dims = [0, 0, 0, 0];
+      if (sel === 'global') {
+        const n = state.satisfaction.length;
+        state.satisfaction.forEach(s => {
+          for (let i = 0; i < 4; i++) dims[i] += (s.dims[i] || 0);
+        });
+        dims = dims.map(v => parseFloat((v / n).toFixed(2)));
+      } else {
+        const found = state.satisfaction.find(s => s.activityId === sel);
+        if (found) dims = found.dims;
+      }
+
+      dimWrapper.classList.remove('hidden');
+      dimEmpty.classList.add('hidden');
+      const ctx2 = document.getElementById('dimensionsChart').getContext('2d');
+      if (dimensionsChartInstance) dimensionsChartInstance.destroy();
+
+      dimensionsChartInstance = new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels: ['Organización', 'Capacitación', 'Trato Humano', 'Materiales'],
+          datasets: [{
+            label: 'Puntaje',
+            data: dims,
+            backgroundColor: ['#F58220', '#EA580C', '#1E3A5F', '#FB923C'],
+            borderRadius: 6,
+            barThickness: 18
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { min: 0, max: 5, ticks: { stepSize: 1, color: '#64748B', font: { size: 10 } }, grid: { color: '#F1F5F9' } },
+            y: { ticks: { color: '#334155', font: { size: 11, weight: '600' } }, grid: { display: false } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function renderImprovements() {
+      const actFilter = document.getElementById('improvementActivityFilter').value;
+      const statusFilter = document.getElementById('improvementStatusFilter').value;
+      const list = state.improvements.filter(imp => {
+        const matchAct = actFilter === 'all' || imp.activityId === actFilter;
+        const matchStatus = statusFilter === 'all' || imp.status === statusFilter;
+        return matchAct && matchStatus;
+      });
+
+      const container = document.getElementById('improvementsList');
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="col-span-2 py-8 text-center bg-[#FFFBF7] rounded-xl border border-dashed border-[#F3E5D8]">
+            <p class="text-sm font-bold text-[#1E293B]">Aún no hay puntos de mejora registrados</p>
+            <p class="text-xs text-slate-500 mt-1">Aquí se publicarán los hallazgos de las encuestas y las acciones tomadas por el comité.</p>
+          </div>`;
+        return;
+      }
+
+      const statusMeta = {
+        'Pendiente': { label: '🔴 Pendiente', cls: 'bg-red-50 text-red-700 border-red-200' },
+        'En proceso': { label: '🟠 En proceso', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+        'Resuelto': { label: '🟢 Resuelto', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
+      };
+
+      container.innerHTML = list.map(imp => {
+        const sm = statusMeta[imp.status] || statusMeta['Pendiente'];
+        return `
+          <div class="p-4 rounded-xl border border-[#F3E5D8] bg-[#FFFBF7] flex flex-col justify-between gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-500 truncate">${escapeHtml(imp.activityLabel)}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border shrink-0 ${sm.cls}">${sm.label}</span>
+            </div>
+            <p class="text-sm font-bold text-[#1E293B] leading-snug">${escapeHtml(imp.point)}</p>
+            <p class="text-xs text-slate-600 bg-white border border-[#F3E5D8] rounded-lg p-2.5">
+              <strong class="text-[#EA580C]">Acción planeada:</strong> ${escapeHtml(imp.action)}
+            </p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== TAB 4: MIEMBROS ACTIVOS Y MATRIZ ====================
+    function renderMembersTab() {
+      const unified = getUnifiedMembers();
+      const dynamicAreas = getAllDynamicAreas();
+
+      const areaCardsHtml = dynamicAreas.map(area => {
+        const count = unified.filter(m => m.area === area).length;
+        return `
+          <div class="bg-white rounded-2xl border border-[#F3E5D8] p-4 shadow-sm">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 truncate">${escapeHtml(area)}</p>
+            <p class="text-2xl font-extrabold text-[#1E293B] mt-1">${count}</p>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('membersSummaryCards').innerHTML = `
+        <div class="bg-gradient-to-br from-[#F58220] to-[#EA580C] text-white rounded-2xl p-4 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-orange-100">Total Miembros Activos</p>
+          <p class="text-2xl font-extrabold mt-1">${unified.length}</p>
+        </div>
+        ${areaCardsHtml}
+      `;
+
+      renderMembersMatrix();
+    }
+
+    function renderMembersMatrix() {
+      document.getElementById('matrixHeader').innerHTML = `
+        <tr class="bg-[#FFF7ED]/70 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-[#F3E5D8]">
+          <th class="py-3 px-4 sticky left-0 bg-[#FFF7ED] z-10 min-w-[200px] border-r border-[#F3E5D8]">Miembro Activo</th>
+          <th class="py-3 px-3 whitespace-nowrap">NUA</th>
+          <th class="py-3 px-3 whitespace-nowrap">Ingreso</th>
+          <th class="py-3 px-3 whitespace-nowrap">Rango Anual</th>
+          ${state.activities.map(a => `<th class="py-3 px-2 text-center whitespace-nowrap" title="${escapeHtml(a.title)}">${escapeHtml(a.monthShort)}<br><span class="text-sm">${a.icon}</span></th>`).join('')}
+          <th class="py-3 px-3 text-center bg-[#FFF7ED] text-[#1E293B] whitespace-nowrap">Anual</th>
+          <th class="py-3 px-3 text-center bg-[#FFF7ED] text-[#EA580C] whitespace-nowrap">Racha Máx</th>
+          <th class="py-3 px-4 text-center bg-[#FFEDD5] text-[#EA580C] whitespace-nowrap">Pts. Sem ${state.activeSemester}</th>
+        </tr>
+      `;
+
+      const query = (document.getElementById('matrixSearch').value || '').toLowerCase().trim();
+      const areaFilter = document.getElementById('matrixAreaFilter').value;
+      const rankFilter = document.getElementById('matrixRankFilter').value;
+
+      const ranked = getRankedMembers(state.activeSemester).filter(m => {
+        const rank = getRankInfo(m.annualValidated);
+        const matchName = m.name.toLowerCase().includes(query) || (m.nua || '').toLowerCase().includes(query);
+        const matchArea = areaFilter === 'all' || m.area === areaFilter;
+        const matchRank = rankFilter === 'all' || String(rank.level) === rankFilter;
+        return matchName && matchArea && matchRank;
+      });
+
+      const tbody = document.getElementById('matrixBody');
+      if (!ranked.length) {
+        tbody.innerHTML = `<tr><td colspan="19" class="py-10 text-center text-sm text-slate-400">Aún no hay participaciones registradas.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = ranked.map(m => {
+        const rank = getRankInfo(m.annualValidated);
+        const cells = state.activities.map(act => {
+          const att = getAttendanceRecord(act.id, m.name);
+          if (!att || !att.attended) {
+            return `<td class="py-3 px-2 text-center text-slate-300 font-bold" title="Sin participación">—</td>`;
+          }
+          if (att.evidence === 'Validada' && att.extraSupport) {
+            return `<td class="py-3 px-2 text-center text-base" title="Asistencia + 3/3 + Apoyo extra (+18 pts)">⭐</td>`;
+          }
+          if (att.evidence === 'Validada') {
+            return `<td class="py-3 px-2 text-center text-base" title="Asistencia + 3/3 validadas (+15 pts)">✅</td>`;
+          }
+          return `<td class="py-3 px-2 text-center text-base" title="Asistencia con evidencia pendiente/incompleta (+10 pts)">🟡</td>`;
+        }).join('');
+
+        return `
+          <tr class="hover:bg-[#FFF7ED]/40 transition">
+            <td class="py-3 px-4 sticky left-0 bg-white z-10 border-r border-[#F3E5D8]">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold text-[#1E293B] text-xs sm:text-sm">${escapeHtml(m.name)}</span>
+                ${m.isExtra ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Invitado / Extra</span>` : ''}
+              </div>
+              <div class="text-[11px] text-slate-400">${escapeHtml(m.area)}</div>
+            </td>
+            <td class="py-3 px-3 text-xs font-semibold text-slate-600 whitespace-nowrap">${escapeHtml(m.nua || '—')}</td>
+            <td class="py-3 px-3 text-xs font-semibold text-slate-600 whitespace-nowrap">${escapeHtml(formatJoinedDate(m.joined))}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${rank.badgeClass}">${rank.title}</span>
+            </td>
+            ${cells}
+            <td class="py-3 px-3 text-center font-extrabold text-[#1E293B] bg-[#FFFBF7] whitespace-nowrap">${m.annualValidated}/12</td>
+            <td class="py-3 px-3 text-center font-bold text-[#EA580C] bg-[#FFFBF7] whitespace-nowrap">🔥 ${m.maxAnnualStreak}</td>
+            <td class="py-3 px-4 text-center font-extrabold text-[#EA580C] bg-[#FFF7ED]/80 whitespace-nowrap">${m.semPoints}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==================== EXPORTAR CSV ====================
+    function exportToCSV() {
+      const ranked = getRankedMembers(state.activeSemester);
+      if (!ranked.length) {
+        showToast('Aún no hay participaciones registradas para exportar.');
+        return;
+      }
+
+      const headers = [
+        'Posicion',
+        'Nombre',
+        'NUA',
+        'Tipo',
+        'Area Principal',
+        'Incorporacion SCOPH',
+        `Puntaje Semestre ${state.activeSemester}`,
+        'Racha Actual Semestre',
+        'Racha Maxima Semestre',
+        'Actividades Validadas Anuales (de 12)',
+        'Rango Anual SCOPH'
+      ];
+
+      const rows = ranked.map((m, i) => {
+        const rank = getRankInfo(m.annualValidated);
+        return [
+          i + 1,
+          `"${m.name.replace(/"/g, '""')}"`,
+          `"${(m.nua || '').replace(/"/g, '""')}"`,
+          `"${m.isExtra ? 'Invitado / Extra' : 'Miembro Activo'}"`,
+          `"${m.area}"`,
+          `"${formatJoinedDate(m.joined)}"`,
+          m.semPoints,
+          m.currentSemStreak,
+          m.maxSemStreak,
+          m.annualValidated,
+          `"${rank.category}: ${rank.title.replace(/^[^\s]+\s/, '')}"`
+        ].join(',');
+      });
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SCOPH_Tracker_CUPEDS_Semestre${state.activeSemester}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Ranking exportado a CSV correctamente.');
+    }
+
+    // ==================== ADMIN LINK & TOAST ====================
+    function handleAdminLinkClick(event) {
+      if (!CONFIG.ADMIN_DRIVE_URL || CONFIG.ADMIN_DRIVE_URL.trim() === '') {
+        event.preventDefault();
+        showToast('Configura CONFIG.ADMIN_DRIVE_URL con el enlace privado de tu carpeta en Google Drive.');
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // ==================== INICIALIZACIÓN ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (CONFIG.ADMIN_DRIVE_URL && CONFIG.ADMIN_DRIVE_URL.trim() !== '') {
+        const link = document.getElementById('adminDriveLink');
+        link.href = CONFIG.ADMIN_DRIVE_URL;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      renderAll();
+      if (CONFIG.API_URL && CONFIG.API_URL.trim() !== '') {
+        syncFromGoogleSheets(false);
+      }
+    });
+  </script>
+</body>
+</html>
